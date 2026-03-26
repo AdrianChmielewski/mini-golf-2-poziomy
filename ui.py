@@ -31,8 +31,9 @@ from config import (
 from levels import LevelDefinition
 from models import BallState, Button, SessionState
 
-# Te helpery do czcionek i czasu byly proste, wiec napisalem je sam.
+# rekurencja: brak
 
+# funkcja
 def create_fonts() -> dict[str, pygame.font.Font]:
     """Tworzy i zwraca zestaw czcionek uzywanych w grze."""
     return {
@@ -44,6 +45,7 @@ def create_fonts() -> dict[str, pygame.font.Font]:
     }
 
 
+# funkcja
 def format_seconds(seconds: float) -> str:
     """Formatuje czas w sekundach do zapisu MM:SS.ss."""
     minutes = int(seconds // 60)
@@ -52,6 +54,7 @@ def format_seconds(seconds: float) -> str:
 
 
 # To sprawilo mi problem jezykowy, wiec ten fragment wzialem od ChatGPT.
+# funkcja
 def format_strokes(strokes: int) -> str:
     """Zwraca odmieniona forme liczby rzutow."""
     last_two_digits = strokes % 100
@@ -68,6 +71,7 @@ def format_strokes(strokes: int) -> str:
     return f"{strokes} {suffix}"
 
 
+# funkcja
 def draw_centered_text(
     surface: pygame.Surface,
     font: pygame.font.Font,
@@ -80,7 +84,7 @@ def draw_centered_text(
     surface.blit(text_surface, text_surface.get_rect(center=center))
 
 
-# Tu sa wspolne elementy UI. To przygotowalem sam.
+# funkcja
 def draw_button(
     surface: pygame.Surface,
     button: Button,
@@ -94,6 +98,7 @@ def draw_button(
     draw_centered_text(surface, font, button.label, BUTTON_TEXT_COLOR, button.rect.center)
 
 
+# funkcja
 def draw_buttons(
     surface: pygame.Surface,
     buttons: list[Button],
@@ -101,12 +106,15 @@ def draw_buttons(
     font: pygame.font.Font,
 ) -> None:
     """Rysuje liste przyciskow."""
+    # petla
     for button in buttons:
         draw_button(surface, button, mouse_pos, font)
 
 
+# funkcja
 def get_clicked_action(buttons: list[Button], mouse_pos: tuple[int, int]) -> str | None:
     """Zwraca akcje kliknietego przycisku lub None, gdy brak trafienia."""
+    # petla
     for button in buttons:
         if button.rect.collidepoint(mouse_pos):
             return button.action
@@ -114,6 +122,7 @@ def get_clicked_action(buttons: list[Button], mouse_pos: tuple[int, int]) -> str
 
 
 # To odpowiada za rozmieszczenie przyciskow na ekranach.
+# funkcja
 def build_menu_buttons() -> list[Button]:
     """Buduje zestaw przyciskow widocznych w menu glownym."""
     # Jeden wspolny rozmiar i odstep daje spojny wyglad menu.
@@ -138,12 +147,14 @@ def build_menu_buttons() -> list[Button]:
     ]
 
 
+# funkcja
 def build_scores_buttons() -> list[Button]:
     """Buduje przyciski widoczne na ekranie z lista wynikow."""
     rect = pygame.Rect((WINDOW_WIDTH - 220) // 2, WINDOW_HEIGHT - 95, 220, 52)
     return [Button(label="Powrot", action="back", rect=rect)]
 
 
+# funkcja
 def build_final_buttons() -> list[Button]:
     """Buduje przyciski dla ekranu koncowego podsumowania."""
     menu_rect = pygame.Rect(WINDOW_WIDTH // 2 - 250, 500, 220, 54)
@@ -154,7 +165,8 @@ def build_final_buttons() -> list[Button]:
     ]
 
 
-# To jest glowny ekran gry. Ten fragment przygotowalem ja.
+# To jest glowny ekran gry.
+# funkcja
 def draw_playing_screen(
     surface: pygame.Surface,
     fonts: dict[str, pygame.font.Font],
@@ -178,6 +190,7 @@ def draw_playing_screen(
     pygame.draw.circle(surface, HOLE_RING_COLOR, level.hole_position, HOLE_RADIUS + 2)
     pygame.draw.circle(surface, HOLE_COLOR, level.hole_position, HOLE_RADIUS)
 
+    # petla
     for obstacle in obstacles:
         pygame.draw.rect(surface, OBSTACLE_COLOR, obstacle, border_radius=4)
 
@@ -215,6 +228,7 @@ def draw_playing_screen(
     )
 
 
+# funkcja
 def draw_menu_screen(
     surface: pygame.Surface,
     fonts: dict[str, pygame.font.Font],
@@ -241,6 +255,8 @@ def draw_menu_screen(
 
 
 # Ten ekran wynikow wzialem od ChatGPT i zmienilem pod moje wymagania.
+# Nauczylem sie tutaj skladac ranking z danych JSON i czasu poziomow.
+# funkcja
 def draw_scores_screen(
     surface: pygame.Surface,
     fonts: dict[str, pygame.font.Font],
@@ -262,6 +278,7 @@ def draw_scores_screen(
         )
     else:
         start_y = 130
+        # petla
         for index, entry in enumerate(scores[:10]):
             level_labels = [
                 f"P{level_index}: {format_seconds(float(level_time))}"
@@ -278,6 +295,7 @@ def draw_scores_screen(
 
 
 # Ten ekran koncowy tez wzialem od ChatGPT i dopasowalem do projektu.
+# funkcja
 def draw_final_screen(
     surface: pygame.Surface,
     fonts: dict[str, pygame.font.Font],
@@ -290,6 +308,7 @@ def draw_final_screen(
     draw_centered_text(surface, fonts["header"], "Koniec gry", TEXT_COLOR, (WINDOW_WIDTH // 2, 130))
 
     start_y = 220
+    # petla
     for index, level_time in enumerate(session.level_times, start=1):
         draw_centered_text(
             surface,

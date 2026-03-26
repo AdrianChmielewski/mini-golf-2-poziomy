@@ -23,8 +23,9 @@ from config import (
 from levels import LevelDefinition
 from models import BallState, SessionState
 
-# Tu jest start i reset poziomu. Ten fragment byl prosty i napisalem go sam.
+# rekurencja: brak
 
+# funkcja
 def create_level_state(level: LevelDefinition) -> tuple[BallState, list[pygame.Rect]]:
     """Tworzy poczatkowy stan pilki oraz przeszkod dla podanego poziomu."""
     ball = BallState(position=pygame.Vector2(level.ball_start), velocity=pygame.Vector2(0, 0))
@@ -32,6 +33,7 @@ def create_level_state(level: LevelDefinition) -> tuple[BallState, list[pygame.R
     return ball, obstacles
 
 
+# funkcja
 def create_new_session() -> SessionState:
     """Inicjalizuje dane sesji nowej rozgrywki."""
     return SessionState(
@@ -44,6 +46,7 @@ def create_new_session() -> SessionState:
     )
 
 
+# funkcja
 def reset_current_level(
     session: SessionState,
     levels: list[LevelDefinition],
@@ -54,11 +57,13 @@ def reset_current_level(
     return create_level_state(levels[session.current_level_index])
 
 
+# funkcja
 def is_ball_moving(ball: BallState) -> bool:
     """Sprawdza, czy pilka ma jeszcze zauwazalna predkosc."""
     return ball.velocity.length_squared() > 0.0
 
 
+# funkcja
 def is_mouse_near_ball(ball: BallState, mouse_pos: tuple[int, int], margin: int = 6) -> bool:
     """Sprawdza, czy kursor znajduje sie dostatecznie blisko pilki."""
     return ball.position.distance_to(pygame.Vector2(mouse_pos)) <= BALL_RADIUS + margin
@@ -66,6 +71,7 @@ def is_mouse_near_ball(ball: BallState, mouse_pos: tuple[int, int], margin: int 
 
 # To sprawilo mi problem, wiec ten fragment wzialem od ChatGPT
 # i pozniej dostroilem parametrami gry.
+# funkcja
 def create_shot_velocity(
     ball_position: pygame.Vector2,
     mouse_pos: tuple[int, int],
@@ -81,7 +87,8 @@ def create_shot_velocity(
     return shot_velocity
 
 
-# To odpowiada za odbicia od granic planszy. Ten fragment zrobilem sam.
+# To odpowiada za odbicia od granic planszy.
+# funkcja
 def _resolve_horizontal_bounds(ball: BallState) -> None:
     """Obsluguje odbicia pilki od lewej i prawej granicy planszy."""
     min_x = COURSE_LEFT + BALL_RADIUS
@@ -94,6 +101,7 @@ def _resolve_horizontal_bounds(ball: BallState) -> None:
         ball.velocity.x *= -BOUNCE_DAMPING
 
 
+# funkcja
 def _resolve_vertical_bounds(ball: BallState) -> None:
     """Obsluguje odbicia pilki od gornej i dolnej granicy planszy."""
     min_y = COURSE_TOP + BALL_RADIUS
@@ -108,6 +116,8 @@ def _resolve_vertical_bounds(ball: BallState) -> None:
 
 # To byl najtrudniejszy fragment fizyki, wiec wzialem go od ChatGPT.
 # Chodzi o kolizje z przeszkodami osobno dla osi X i Y.
+# Nauczylem sie tutaj, ze rozdzielenie osi X i Y upraszcza kolizje.
+# funkcja
 def _resolve_obstacle_collision_axis(
     ball: BallState,
     obstacles: list[pygame.Rect],
@@ -119,6 +129,7 @@ def _resolve_obstacle_collision_axis(
     if velocity == 0:
         return
 
+    # petla
     for obstacle in obstacles:
         expanded = obstacle.inflate(BALL_RADIUS * 2, BALL_RADIUS * 2)
         if not expanded.collidepoint(ball.position):
@@ -132,6 +143,7 @@ def _resolve_obstacle_collision_axis(
             ball.velocity.y *= -BOUNCE_DAMPING
 
 
+# funkcja
 def update_ball_physics(ball: BallState, obstacles: list[pygame.Rect]) -> None:
     """Aktualizuje ruch pilki, tarcie i odbicia od przeszkod."""
     if not is_ball_moving(ball):
@@ -152,6 +164,7 @@ def update_ball_physics(ball: BallState, obstacles: list[pygame.Rect]) -> None:
 
 
 # To sprawdzenie dolka wzialem od ChatGPT, a promien dopasowalem testami.
+# funkcja
 def is_ball_in_hole(ball: BallState, hole_position: tuple[int, int]) -> bool:
     """Sprawdza, czy pilka znajduje sie w dolku."""
     capture_radius = HOLE_RADIUS - BALL_RADIUS // 2

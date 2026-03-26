@@ -32,8 +32,7 @@ from ui import (
     get_clicked_action,
 )
 
-# To sa proste helpery menu/startu i ten fragment przygotowalem sam.
-
+# funkcja
 def handle_menu_action(action: str | None) -> str:
     """Mapuje klikniecie w menu na nazwe stanu gry."""
     state_by_action = {
@@ -44,6 +43,7 @@ def handle_menu_action(action: str | None) -> str:
     return state_by_action.get(action, "menu")
 
 
+# funkcja
 def start_new_game(
     levels: list[LevelDefinition],
 ) -> tuple[SessionState, BallState, list[pygame.Rect]]:
@@ -53,7 +53,8 @@ def start_new_game(
     return session, ball, obstacles
 
 
-# To byl najtrudniejszy fragment (duzo stanow i eventow),
+# funkcja
+# Nauczylem sie tutaj pilnowania przeplywu stanow w petli gry.
 def run_game() -> None:
     """Uruchamia glowna petle gry."""
     pygame.init()
@@ -73,10 +74,12 @@ def run_game() -> None:
     aiming_mouse_pos: tuple[int, int] | None = None
     running = True
 
+    # petla
     # Ten fragment robi typowy przebieg klatki: eventy, logika, rysowanie.
     while running:
         mouse_pos = pygame.mouse.get_pos()
 
+        # petla
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -194,6 +197,7 @@ def run_game() -> None:
 
 
 # Tu jest zwykly punkt wejscia programu.
+# funkcja
 def main() -> None:
     """Uruchamia gre jako punkt startowy programu."""
     run_game()

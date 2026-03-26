@@ -13,6 +13,7 @@ MAX_STORED_RESULTS = 20
 
 # Ten fragment walidacji wzialem od ChatGPT, bo chcialem lepiej
 # zabezpieczyc odczyt przed uszkodzonym JSON-em.
+# funkcja
 def _is_valid_score_entry(entry: dict[str, Any]) -> bool:
     """Sprawdza, czy pojedynczy rekord wyniku ma poprawny format."""
     if not isinstance(entry.get("timestamp"), str):
@@ -29,7 +30,8 @@ def _is_valid_score_entry(entry: dict[str, Any]) -> bool:
     return all(isinstance(item, (int, float)) for item in level_times)
 
 
-# To odpowiada za odczyt i sortowanie wynikow. Ten fragment zrobilem sam.
+# To odpowiada za odczyt i sortowanie wynikow.
+# funkcja
 def load_scores() -> list[dict[str, Any]]:
     """Wczytuje wyniki z pliku JSON i zwraca je posortowane rosnaco."""
     if not SCORES_FILE.exists():
@@ -44,6 +46,7 @@ def load_scores() -> list[dict[str, Any]]:
         return []
 
     parsed_scores: list[dict[str, Any]] = []
+    # petla
     for entry in raw_data:
         if not isinstance(entry, dict):
             continue
@@ -63,6 +66,7 @@ def load_scores() -> list[dict[str, Any]]:
 
 
 # To odpowiada za zapis nowego wyniku.
+# funkcja
 def save_score(level_times: list[float], total_time: float) -> None:
     """Zapisuje nowy wynik i utrzymuje liste najlepszych przejsc."""
     scores = load_scores()

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+# rekurencja: brak
 # To jest model danych poziomu.
 
 @dataclass(frozen=True)
@@ -14,7 +15,8 @@ class LevelDefinition:
     obstacle_specs: tuple[tuple[int, int, int, int], ...]
 
 
-# Tu ustawilem poziomy recznie podczas testow gry.
+# Tu sa ustawienia poziomow.
+# funkcja
 def build_levels() -> list[LevelDefinition]:
     """Zwraca liste dwoch przygotowanych poziomow gry."""
     return [

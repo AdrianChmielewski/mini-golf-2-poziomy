@@ -1,5 +1,8 @@
 """Stale konfiguracyjne gry mini-golf."""
 
+# rekurencja: brak
+# funkcja: brak
+# petla: brak
 # Parametry okna i odswiezania.
 WINDOW_WIDTH = 1000
 WINDOW_HEIGHT = 700
