@@ -1,10 +1,42 @@
 [
   {
+    "timestamp": "2026-03-26 20:43:34",
+    "total_time": 48.13,
+    "level_times": [
+      9.6,
+      38.52
+    ]
+  },
+  {
+    "timestamp": "2026-03-26 20:44:36",
+    "level_times": [
+      20.99,
+      35.25
+    ],
+    "total_time": 56.24
+  },
+  {
     "timestamp": "2026-03-26 09:01:58",
+    "total_time": 62.26,
     "level_times": [
       19.69,
       42.57
-    ],
-    "total_time": 62.26
+    ]
+  },
+  {
+    "timestamp": "2026-03-26 11:56:18",
+    "total_time": 101.04,
+    "level_times": [
+      26.44,
+      74.6
+    ]
+  },
+  {
+    "timestamp": "2026-03-26 12:30:00",
+    "total_time": 231.28,
+    "level_times": [
+      70.01,
+      161.27
+    ]
   }
 ]

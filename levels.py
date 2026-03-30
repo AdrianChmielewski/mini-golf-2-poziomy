@@ -42,4 +42,5 @@ def build_levels() -> list[LevelDefinition]:
                 (530, 350, 120, 24),
             ),
         ),
+        
     ]
